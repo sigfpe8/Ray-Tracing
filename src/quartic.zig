@@ -27,8 +27,20 @@ inline fn isZero(x: Float) bool {
     return (x > -EQN_EPS and x < EQN_EPS);
 }
 
+// const QuarticStats = struct {
+//     quadrics: usize = 0,
+//     cubics: usize = 0,
+//     quartics: usize = 0,
+//     num_roots: [5]usize = .{ 0, 0, 0, 0, 0},
+//     case1: usize = 0,
+//     case2: usize = 0,
+
+// };
+
+// var quarticStats = QuarticStats{};
 
 pub fn solveQuadric(c: []const Float, s: []Float) usize {
+    // quarticStats.quadrics += 1;
     // Normal form: x^2 + px + q = 0
     const p = c[ 1 ] / (2 * c[ 2 ]);
     const q = c[ 0 ] / c[ 2 ];
@@ -51,6 +63,7 @@ pub fn solveQuadric(c: []const Float, s: []Float) usize {
 
 
 pub fn solveCubic(c: []const Float, s: []Float) usize {
+    // quarticStats.cubics += 1;
     // Normal form: x^3 + Ax^2 + Bx + C = 0
     const A = c[ 2 ] / c[ 3 ];
     const B = c[ 1 ] / c[ 3 ];
@@ -110,6 +123,7 @@ pub fn solveCubic(c: []const Float, s: []Float) usize {
 }
 
 pub fn solveQuartic(c: []const Float, s: []Float) usize {
+    // quarticStats.quartics += 1;
     var coeffs: [4]Float = undefined;
 
     // normal form: x^4 + Ax^3 + Bx^2 + Cx + D = 0
@@ -129,6 +143,7 @@ pub fn solveQuartic(c: []const Float, s: []Float) usize {
     var num: usize = undefined;
 
     if (isZero(r)) {
+        // quarticStats.case1 += 1;
 	    // no absolute term: y(y^3 + py + q) = 0
         coeffs[ 0 ] = q;
         coeffs[ 1 ] = p;
@@ -140,6 +155,7 @@ pub fn solveQuartic(c: []const Float, s: []Float) usize {
 	    s[ num ] = 0;
         num += 1;
     } else {
+        // quarticStats.case2 += 1;
         // Solve the resolvent cubic ...
         coeffs[ 0 ] = (1.0/2.0) * r * p - (1.0/8.0) * q * q;
         coeffs[ 1 ] = -r;
@@ -162,6 +178,7 @@ pub fn solveQuartic(c: []const Float, s: []Float) usize {
         } else if (u > 0) {
             u = @sqrt(u);
         } else {
+            // quarticStats.num_roots[0] += 1;
             return 0;
         }
 
@@ -170,6 +187,7 @@ pub fn solveQuartic(c: []const Float, s: []Float) usize {
         } else if (v > 0) {
             v = @sqrt(v);
         } else {
+            // quarticStats.num_roots[0] += 1;
             return 0;
         }
 
@@ -212,8 +230,21 @@ pub fn solveQuartic(c: []const Float, s: []Float) usize {
         }
     }
 
+    // quarticStats.num_roots[num] += 1;
+
     return num;
 }
+
+// pub fn printStats() void {
+//     std.debug.print("Quadrics: {d}\n", .{quarticStats.quadrics});
+//     std.debug.print("Cubics:   {d}\n", .{quarticStats.cubics});
+//     std.debug.print("Quartics: {d}\n", .{quarticStats.quartics});
+//     std.debug.print("Case 1:   {d}\n", .{quarticStats.case1});
+//     std.debug.print("Case 2:   {d}\n", .{quarticStats.case2});
+//     for (0..5) |i| {
+//         std.debug.print("{d} -> {d}\n", .{i, quarticStats.num_roots[i]});
+//     }
+// }
 
 const expect = std.testing.expect;
 

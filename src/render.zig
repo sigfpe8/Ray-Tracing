@@ -50,6 +50,8 @@ const checkers = pat.checkers;
 const rings = pat.rings;
 const gradient = pat.gradient;
 
+// const qua = @import("quartic.zig");
+
 const sio = @import("stdio.zig");
 const printErr = sio.printErr;
 
@@ -306,6 +308,8 @@ pub const World = struct {
         printErr("Shadow rays:     {s:>12}\n", .{ printWithSeparators(shadow, &buf) });
         printErr("Total # of rays: {s:>12}\n", .{ printWithSeparators(total, &buf) });
         // printErr("# of Obj tests:  {s:>12}\n", .{ printWithSeparators(tests, &buf) });
+        // printErr("\nQuartic stats:\n", .{});
+        // qua.printStats();
     }
 
     // Thread function to handle a block of contiguous lines
